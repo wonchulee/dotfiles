@@ -93,6 +93,17 @@ setup_agent_config() {
   fi
 }
 
+# -- pi --------------------------------------------------------------------
+install_pi() {
+  if has_command pi; then
+    log_info "pi already installed: $(pi --version 2>/dev/null || echo installed)"
+    return
+  fi
+
+  log_info "Installing pi..."
+  curl -fsSL https://pi.dev/install.sh | sh
+}
+
 # -- language/package-manager helpers --------------------------------------
 load_cargo_env() {
   if [ -f "$HOME/.cargo/env" ]; then
@@ -307,6 +318,7 @@ setup_tools() {
   fi
 
   install_node_with_volta
+  install_pi
   setup_agent_config
   install_cargo_packages
   install_go_packages
