@@ -59,6 +59,40 @@ setup_symlinks() {
   ensure_symlink "$DOTFILES_DIR/cargo/config.toml"       "$HOME/.cargo/config.toml"
 }
 
+# -- agent-config ----------------------------------------------------------
+setup_agent_config() {
+  log_info "=== Setting up agent-config ==="
+
+  local agent_config_dir
+  agent_config_dir="$(dirname "$DOTFILES_DIR")/agent-config"
+
+  if [ -d "$agent_config_dir/.git" ]; then
+    log_info "agent-config already present: $agent_config_dir"
+  else
+    log_info "Cloning agent-config to $agent_config_dir..."
+    if ! git clone --recurse-submodules \
+      git@github.com:wonchulee/agent-config.git "$agent_config_dir"; then
+      log_warn "Failed to clone agent-config (check SSH access); skipping"
+      return 0
+    fi
+  fi
+
+  log_info "Syncing agent-config submodules..."
+  git -C "$agent_config_dir" submodule update --init --recursive \
+    || log_warn "Failed to init agent-config submodules"
+
+  local bridge_dir="$agent_config_dir/extensions/pi-claude-bridge"
+  if [ -f "$bridge_dir/package.json" ]; then
+    if has_command npm; then
+      log_info "Installing pi-claude-bridge npm dependencies..."
+      (cd "$bridge_dir" && npm install) \
+        || log_warn "npm install failed in pi-claude-bridge"
+    else
+      log_warn "npm not found; skipping pi-claude-bridge dependency install"
+    fi
+  fi
+}
+
 # -- language/package-manager helpers --------------------------------------
 load_cargo_env() {
   if [ -f "$HOME/.cargo/env" ]; then
@@ -273,6 +307,7 @@ setup_tools() {
   fi
 
   install_node_with_volta
+  setup_agent_config
   install_cargo_packages
   install_go_packages
 
