@@ -91,6 +91,22 @@ setup_agent_config() {
       log_warn "npm not found; skipping pi-claude-bridge dependency install"
     fi
   fi
+
+  setup_agent_config_symlinks "$agent_config_dir"
+}
+
+# -- agent-config symlinks -------------------------------------------------
+setup_agent_config_symlinks() {
+  local agent_config_dir="$1"
+
+  log_info "Linking pi/claude config from agent-config..."
+
+  ensure_symlink "$agent_config_dir/pi-agent/AGENTS.md"     "$HOME/.pi/agent/AGENTS.md"
+  ensure_symlink "$agent_config_dir/pi-agent/models.json"   "$HOME/.pi/agent/models.json"
+  ensure_symlink "$agent_config_dir/pi-agent/settings.json" "$HOME/.pi/agent/settings.json"
+  ensure_symlink "$agent_config_dir/extensions"            "$HOME/.pi/agent/extensions"
+  ensure_symlink "$agent_config_dir/themes"                "$HOME/.pi/agent/themes"
+  ensure_symlink "$agent_config_dir/skills"                "$HOME/.claude/skills"
 }
 
 # -- pi --------------------------------------------------------------------
