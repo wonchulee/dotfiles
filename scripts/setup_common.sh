@@ -326,11 +326,24 @@ setup_tools() {
   log_info "=== Installing tools ==="
 
   # tpm (tmux plugin manager)
-  if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
+  local tpm_dir="$HOME/.tmux/plugins/tpm"
+  if [ ! -d "$tpm_dir" ]; then
     log_info "Installing tpm..."
-    git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+    git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
   else
     log_info "tpm already installed"
+  fi
+
+  if has_command tmux && [ -f "$HOME/.tmux.conf" ]; then
+    log_info "Installing tmux plugins..."
+    "$tpm_dir/bin/install_plugins"
+
+    if tmux list-sessions &>/dev/null; then
+      log_info "Reloading tmux configuration..."
+      tmux source-file "$HOME/.tmux.conf"
+    fi
+  else
+    log_warn "tmux or ~/.tmux.conf not found; skipping tmux plugin installation"
   fi
 
   install_node_with_volta
