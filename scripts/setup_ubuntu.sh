@@ -19,6 +19,7 @@ setup_packages() {
     curl \
     fish \
     fzf \
+    gh \
     git \
     jq \
     libfontconfig1-dev \

@@ -10,7 +10,7 @@ setup_packages() {
   log_info "=== Installing Fedora packages ==="
 
   sudo dnf groupinstall -y "Development Tools" "Development Libraries"
-  sudo dnf install -y cmake curl fontconfig-devel nodejs fish fzf
+  sudo dnf install -y cmake curl fontconfig-devel nodejs fish fzf gh
 
   install_neovim_linux
 
