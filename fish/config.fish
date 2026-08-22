@@ -42,8 +42,6 @@ switch (uname)
         set -gx LD_LIBRARY_PATH $HOME/.local/lib64 $HOME/.local/lib $LD_LIBRARY_PATH
         set -gx PKG_CONFIG_PATH $HOME/.local/lib64/pkgconfig $HOME/.local/lib/pkgconfig $PKG_CONFIG_PATH
 
-        set -gx GST_PLUGIN_PATH_1_0 /opt/homebrew/lib/gstreamer-1.0/
-
         # Rancher Desktop
         if test -d "$HOME/.rd/bin"
             set --export --prepend PATH "$HOME/.rd/bin"
