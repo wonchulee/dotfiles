@@ -52,8 +52,10 @@ switch (uname)
         # iTerm2 shell integration
         test -e $HOME/.iterm2_shell_integration.fish; and source $HOME/.iterm2_shell_integration.fish; or true
 
-        ## java
-        set -gx JAVA_HOME /Users/wonchul/Library/Java/JavaVirtualMachines/azul-21.0.7/Contents/Home
+        # Java (managed by SDKMAN)
+        if test -d "$HOME/.sdkman/candidates/java/current"
+            set -gx JAVA_HOME "$HOME/.sdkman/candidates/java/current"
+        end
 
     case Linux
         set -gx GTK_IM_MODULE ibus
