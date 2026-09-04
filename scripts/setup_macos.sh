@@ -17,7 +17,7 @@ setup_packages() {
     eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
 
-  local packages=(fish fzf shellcheck shfmt jq aspell go gh tmux bat eza ripgrep neovim fd lazygit sccache)
+  local packages=(fish fzf shellcheck shfmt jq aspell go gh tmux bat eza ripgrep neovim fd lazygit sccache terminal-notifier)
   for pkg in "${packages[@]}"; do
     if brew list "$pkg" &>/dev/null; then
       log_info "brew: $pkg already installed"
