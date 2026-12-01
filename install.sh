@@ -39,6 +39,7 @@ case "$MODE" in
   --symlinks)
     setup_symlinks
     case "$OS" in
+      macos) setup_symlinks_macos ;;
       fedora) setup_symlinks_fedora ;;
       ubuntu) setup_symlinks_ubuntu ;;
     esac
@@ -55,6 +56,7 @@ case "$MODE" in
   --all)
     setup_symlinks
     case "$OS" in
+      macos) setup_symlinks_macos ;;
       fedora) setup_symlinks_fedora ;;
       ubuntu) setup_symlinks_ubuntu ;;
     esac
